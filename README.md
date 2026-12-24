@@ -2,19 +2,23 @@
 
 **Discover. Shop. Enjoy.**
 
-Shopora is a modern, responsive e-commerce storefront built with **React 19**, **Vite 8**, **React Router 7**, and **Lucide React**. Designed with an editorial aesthetic, full client-side state architecture, accessibility-first interactions, and persistent checkout flows.
+Shopora is a modern, editorial e-commerce storefront built with **React 19**, **Vite 8**, **React Router 7**, and **Lucide React**. Designed as a flagship portfolio project, it pairs cohesive studio product photography with standout interactive shopping experiences — all running cleanly client-side with persistent `localStorage` state.
 
-## Key Features
+## Why Shopora Stands Out
 
-- **Editorial Storefront & Typography:** Responsive homepage, category showcase, curated product grids, promo banners, and loaded Google Fonts (`Playfair Display`, `DM Sans`, `Manrope`).
-- **Instant Search with Live Suggestions:** Client-side search dropdown with real-time product matching, keyboard `Escape` dismissal, and URL-synced search results.
-- **URL-Synced Filtering & Sorting:** Category, price range, customer rating, and sort order (`featured`, `price`, `rating`, `discount`) persisted in query parameters with active filter chips and one-click reset.
-- **Interactive Product Detail Page:** Variant selector, gallery view switcher, stock indicators, materials & care specs, related products, and **user-submittable customer reviews** persisted in `localStorage`.
-- **Slide-Over Cart Drawer & Toast System:** Instant visual feedback when adding/saving items, accessible modal drawer (`aria-modal`, `Escape` close), and live free-delivery progress bar.
-- **Centralized Coupon & Pricing Engine:** Shared subtotal, discount, delivery, and total calculations across Cart Drawer, Cart page, and Checkout (`SHOPORA10`, `WELCOME20`, `FREESHIP`).
-- **Validated 4-Step Demo Checkout:** Inline validation (email, phone, 6-digit PIN), saved profile/address autofill, order review, payment selector, and full order confirmation summary.
-- **Account, Saved Addresses & Order History:** Editable profile, multiple saved delivery addresses, wishlist management, full order breakdown, and one-click **Reorder**.
-- **Production Resilience & Accessibility:** `ErrorBoundary`, `404 NotFound` route, `ScrollToTop`, skip-to-content link, `focus-visible` outlines, ARIA roles/labels, and semantic HTML.
+- **Interactive Bundle & Look Studio (`/studio`):** Mix and match curated themes (*Focus Desk Setup*, *Weekend Minimalist*, *Glow & Calm Ritual*) onto a live visual moodboard. Pairing 3+ items automatically unlocks **15% bundle savings (`BUNDLE15`)** carried seamlessly into Cart Drawer, Cart, and Checkout.
+- **Smart Gift & Budget Concierge (`/concierge`):** 3-step guided product finder (*Who / Vibe / Budget*) powered by a transparent client-side match-scoring engine that ranks catalog picks with `% Match` scores and clear match reasons.
+- **Side-by-Side Product Comparison:** Compare up to 3 products from any card across studio photo, price, savings %, ratings, options, materials, and highlights in one sticky comparison tray & modal.
+- **Quick View Modal:** Inspect product photos, highlights, stock status, and variants directly from the listing grid without reloading the page.
+
+## Core Storefront Features
+
+- **12 Curated Products & 13 Studio Photographs:** High-resolution, color-matched editorial photography across Fashion, Electronics, Beauty, and Home & Living (`public/images/`).
+- **Editorial Typography & Instant Search:** Loaded Google Fonts (`Playfair Display`, `DM Sans`, `Manrope`) and a live instant-search suggestion dropdown with keyboard `Escape` dismissal.
+- **URL-Synced Filtering & Sorting:** Category, search query, price range, rating, and sort order (`featured`, `price`, `rating`, `discount`) synced to query parameters with active filter chips.
+- **Centralized Pricing & Coupon Engine:** Shared subtotal, discount, delivery, and total calculations across Cart Drawer, Cart, and Checkout (`SHOPORA10`, `WELCOME20`, `FREESHIP`, `BUNDLE15`).
+- **Validated 4-Step Demo Checkout & Reviews:** Inline validation (email, phone, 6-digit PIN), saved profile/address autofill, order confirmation, one-click **Reorder**, and user-submittable product reviews persisted in `localStorage`.
+- **Resilience & Accessibility:** `ErrorBoundary`, `404 NotFound` route, `ScrollToTop`, skip-to-content link, `focus-visible` outlines, ARIA roles/labels, and keyboard modal handling.
 
 ## Demo Coupons
 
@@ -23,6 +27,7 @@ Shopora is a modern, responsive e-commerce storefront built with **React 19**, *
 | `SHOPORA10` | 10% off your entire order | None |
 | `WELCOME20` | 20% off your order | ₹2,500 |
 | `FREESHIP` | Free express delivery | None |
+| `BUNDLE15` | 15% off Bundle Studio look (auto-applied on 3+ items) | None |
 
 ## Tech Stack
 
@@ -30,7 +35,7 @@ Shopora is a modern, responsive e-commerce storefront built with **React 19**, *
 - **Routing:** React Router DOM 7
 - **Icons:** Lucide React
 - **Build & Lint:** Vite 8, Oxlint
-- **Persistence:** Browser `localStorage` (cart, wishlist, orders, coupon, profile, addresses, reviews)
+- **Persistence:** Browser `localStorage` with stale-image hydration
 
 ## Run Locally
 
@@ -39,10 +44,9 @@ npm install
 npm run dev
 ```
 
-Build and lint:
+Build for production:
 
 ```bash
-npm run lint
 npm run build
 ```
 

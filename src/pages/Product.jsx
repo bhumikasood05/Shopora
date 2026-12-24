@@ -207,6 +207,11 @@ export default function Product() {
             Buy now
           </button>
 
+          <Link to="/studio" className="product-bundle-callout">
+            <span>Pair with 2 more pieces & save <strong>15%</strong> in Bundle Studio</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+
           <div className="delivery-info">
             <div><Truck /><span><strong>Delivery</strong><small>Free over ₹1,499</small></span></div>
             <div><RotateCcw /><span><strong>Returns</strong><small>30-day easy returns</small></span></div>

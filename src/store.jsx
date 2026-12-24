@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { COUPONS, FREE_DELIVERY_THRESHOLD, STANDARD_DELIVERY_FEE } from './data/products'
+import { COUPONS, FREE_DELIVERY_THRESHOLD, STANDARD_DELIVERY_FEE, products } from './data/products'
 
 const StoreContext = createContext(null)
 
@@ -12,6 +12,14 @@ function read(key, fallback) {
   }
 }
 
+function hydrateItems(items) {
+  if (!Array.isArray(items)) return []
+  return items.map(item => {
+    const latest = products.find(p => p.id === item.id)
+    return latest ? { ...item, image: latest.image } : item
+  })
+}
+
 const DEFAULT_PROFILE = {
   name: '',
   email: '',
@@ -19,14 +27,22 @@ const DEFAULT_PROFILE = {
 }
 
 export function StoreProvider({ children }) {
-  const [cart, setCart] = useState(() => read('shopora-cart', []))
-  const [wishlist, setWishlist] = useState(() => read('shopora-wishlist', []))
-  const [orders, setOrders] = useState(() => read('shopora-orders', []))
+  const [cart, setCart] = useState(() => hydrateItems(read('shopora-cart', [])))
+  const [wishlist, setWishlist] = useState(() => hydrateItems(read('shopora-wishlist', [])))
+  const [orders, setOrders] = useState(() => {
+    const saved = read('shopora-orders', [])
+    return Array.isArray(saved)
+      ? saved.map(order => ({ ...order, items: hydrateItems(order.items) }))
+      : []
+  })
   const [couponCode, setCouponCode] = useState(() => read('shopora-coupon', ''))
   const [profile, setProfile] = useState(() => read('shopora-profile', DEFAULT_PROFILE))
   const [addresses, setAddresses] = useState(() => read('shopora-addresses', []))
   const [reviewsByProduct, setReviewsByProduct] = useState(() => read('shopora-reviews', {}))
   const [cartDrawerOpen, setCartDrawerOpen] = useState(false)
+  const [quickViewProduct, setQuickViewProduct] = useState(null)
+  const [compareIds, setCompareIds] = useState([])
+  const [compareOpen, setCompareOpen] = useState(false)
   const [toasts, setToasts] = useState([])
   const toastTimers = useRef(new Map())
 
@@ -204,6 +220,26 @@ export function StoreProvider({ children }) {
     showToast('Thank you for your review!', 'success')
   }, [showToast])
 
+  const toggleCompare = useCallback((product) => {
+    setCompareIds(prev => {
+      if (prev.includes(product.id)) {
+        showToast(`Removed ${product.name} from compare`)
+        return prev.filter(id => id !== product.id)
+      }
+      if (prev.length >= 3) {
+        showToast('You can compare up to 3 products at once.', 'error')
+        return prev
+      }
+      showToast(`Added ${product.name} to compare`, 'success')
+      return [...prev, product.id]
+    })
+  }, [showToast])
+
+  const clearCompare = useCallback(() => {
+    setCompareIds([])
+    setCompareOpen(false)
+  }, [])
+
   const value = useMemo(
     () => ({
       cart,
@@ -216,6 +252,13 @@ export function StoreProvider({ children }) {
       reviewsByProduct,
       cartDrawerOpen,
       setCartDrawerOpen,
+      quickViewProduct,
+      setQuickViewProduct,
+      compareIds,
+      compareOpen,
+      setCompareOpen,
+      toggleCompare,
+      clearCompare,
       toasts,
       showToast,
       dismissToast,
@@ -248,6 +291,11 @@ export function StoreProvider({ children }) {
       addresses,
       reviewsByProduct,
       cartDrawerOpen,
+      quickViewProduct,
+      compareIds,
+      compareOpen,
+      toggleCompare,
+      clearCompare,
       toasts,
       showToast,
       dismissToast,

@@ -3,6 +3,8 @@ import { Heart, Search, ShoppingBag, Menu, User, X, Minus, Plus, Trash2, ArrowRi
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { FREE_DELIVERY_THRESHOLD, products } from '../data/products'
 import { useStore } from '../store'
+import QuickViewModal from './QuickViewModal'
+import CompareBar from './CompareBar'
 
 export default function Layout({ children }) {
   const {
@@ -113,10 +115,10 @@ export default function Layout({ children }) {
           <nav className={open ? 'nav open' : 'nav'} aria-label="Main navigation">
             <NavLink to="/" end onClick={() => setOpen(false)}>Home</NavLink>
             <NavLink to="/shop" onClick={() => setOpen(false)}>Shop</NavLink>
+            <NavLink to="/studio" onClick={() => setOpen(false)}>Bundle Studio</NavLink>
+            <NavLink to="/concierge" onClick={() => setOpen(false)}>Gift Finder</NavLink>
             <NavLink to="/shop?category=Fashion" onClick={() => setOpen(false)}>Fashion</NavLink>
-            <NavLink to="/shop?category=Electronics" onClick={() => setOpen(false)}>Electronics</NavLink>
-            <NavLink to="/shop?category=Beauty" onClick={() => setOpen(false)}>Beauty</NavLink>
-            <NavLink to="/shop?category=Home%20%26%20Living" onClick={() => setOpen(false)}>Home</NavLink>
+            <NavLink to="/shop?category=Electronics" onClick={() => setOpen(false)}>Tech</NavLink>
           </nav>
 
           <div className="search-wrap" ref={searchRef}>
@@ -208,9 +210,9 @@ export default function Layout({ children }) {
           <div>
             <h4>Explore</h4>
             <Link to="/shop">All products</Link>
+            <Link to="/studio">Bundle Studio</Link>
+            <Link to="/concierge">Gift Concierge</Link>
             <Link to="/shop?category=Fashion">Fashion</Link>
-            <Link to="/shop?category=Electronics">Electronics</Link>
-            <Link to="/shop?category=Beauty">Beauty</Link>
           </div>
           <div>
             <h4>Help</h4>
@@ -378,6 +380,10 @@ export default function Layout({ children }) {
           </aside>
         </div>
       )}
+
+      {/* Quick View Modal & Side-by-Side Comparison */}
+      <QuickViewModal />
+      <CompareBar />
 
       {/* Toast Notification Stack */}
       <div className="toast-stack" aria-live="polite" aria-atomic="true">

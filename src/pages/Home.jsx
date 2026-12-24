@@ -13,7 +13,7 @@ export default function Home() {
           <p>Discover thoughtful styles and modern essentials curated for the way you live.</p>
           <Link to="/shop" className="button primary">Shop the collection <ArrowRight /></Link>
         </div>
-        <div className="hero-image"><img src="/shopora-hero.svg" alt="Curated fashion collection" /><div className="hero-note"><span>01</span><p>New season<br />essentials</p></div></div>
+        <div className="hero-image"><img src="/images/hero-editorial.jpg" alt="Curated fashion, beauty, electronics, and home collection" /><div className="hero-note"><span>01</span><p>New season<br />essentials</p></div></div>
       </section>
       <section className="benefits">
         <div><Truck /><span><strong>Free delivery</strong><small>On orders over ₹1,499</small></span></div>
@@ -30,12 +30,26 @@ export default function Home() {
         <div className="product-grid">{products.slice(0, 4).map(product => <ProductCard product={product} key={product.id} />)}</div>
       </section>
       <section className="editorial">
-        <img src="/category-beauty.svg" alt="Beauty ritual" />
+        <img src="/images/product-3.jpg" alt="Petal Hydrating Serum beauty ritual" />
         <div><span className="eyebrow">The beauty edit</span><h2>Small rituals.<br />Visible glow.</h2><p>Clean formulas and considered essentials for a calm, effective daily routine.</p><Link to="/shop?category=Beauty" className="text-link">Explore beauty <ArrowRight /></Link></div>
       </section>
       <section className="section">
-        <div className="section-heading"><div><span className="eyebrow">Fresh arrivals</span><h2>New this week</h2></div></div>
-        <div className="product-grid">{products.slice(4).map(product => <ProductCard product={product} key={product.id} />)}</div>
+        <div className="section-heading"><div><span className="eyebrow">Fresh arrivals</span><h2>New this week</h2></div><Link to="/shop">View all {products.length} pieces <ArrowRight /></Link></div>
+        <div className="product-grid">{products.slice(4, 12).map(product => <ProductCard product={product} key={product.id} />)}</div>
+      </section>
+      <section className="signature-features">
+        <div className="sig-card sig-dark">
+          <span className="eyebrow">Signature feature 01</span>
+          <h2>Interactive Bundle Studio</h2>
+          <p>Mix & match real pieces onto a live moodboard and unlock automatic 15% savings when you pair 3 or more items.</p>
+          <Link to="/studio" className="button sig-btn">Open Bundle Studio <ArrowRight /></Link>
+        </div>
+        <div className="sig-card sig-cream">
+          <span className="eyebrow">Signature feature 02</span>
+          <h2>Smart Gift & Budget Concierge</h2>
+          <p>Skip endless scrolling. Answer 3 quick taps and our transparent scoring engine ranks your top matches with clear reasons.</p>
+          <Link to="/concierge" className="button primary">Find my perfect pick <ArrowRight /></Link>
+        </div>
       </section>
     </>
   )

@@ -10,6 +10,8 @@ import Wishlist from './pages/Wishlist'
 import Checkout from './pages/Checkout'
 import Orders from './pages/Orders'
 import Account from './pages/Account'
+import Studio from './pages/Studio'
+import Concierge from './pages/Concierge'
 import NotFound from './pages/NotFound'
 
 function ScrollToTop() {
@@ -38,6 +40,8 @@ export default function App() {
                 <Route path="/wishlist" element={<Wishlist />} />
                 <Route path="/orders" element={<Orders />} />
                 <Route path="/account" element={<Account />} />
+                <Route path="/studio" element={<Studio />} />
+                <Route path="/concierge" element={<Concierge />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Layout>
