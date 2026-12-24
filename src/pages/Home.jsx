@@ -23,7 +23,7 @@ export default function Home() {
       </section>
       <section className="section category-section">
         <div className="section-heading"><div><span className="eyebrow">Find your category</span><h2>Shop by collection</h2></div><Link to="/shop">Explore all <ArrowRight /></Link></div>
-        <div className="category-grid">{categories.map(category => <Link className="category-card" to={`/shop?category=${encodeURIComponent(category.name)}`} key={category.name}><img src={category.image} alt={category.name} /><div><span>{category.icon}</span><h3>{category.name}</h3><p>{category.count} products</p></div></Link>)}</div>
+        <div className="category-grid">{categories.map(category => <Link className="category-card" to={`/shop?category=${encodeURIComponent(category.name)}`} key={category.name}><img src={category.image} alt={category.name} /><div><span>{category.icon}</span><h3>{category.name}</h3><p>{category.count} {category.count === 1 ? 'product' : 'products'}</p></div></Link>)}</div>
       </section>
       <section className="section">
         <div className="section-heading"><div><span className="eyebrow">Curated for you</span><h2>Most loved</h2></div><Link to="/shop">View all <ArrowRight /></Link></div>
